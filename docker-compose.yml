@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  prestashop:
+    image: prestashop/prestashop:8.1
+    container_name: prestashop_app
+    ports:
+      - "8090:80"
+    env_file: .env
+    environment:
+      - PS_DOMAIN=localhost:8090
+      - DB_SERVER=prestashop_mysql
+      - DB_PORT=3306
+      - DB_USER=prestashop
+      - DB_PASS=prestashop_pass
+      - DB_PASSWD=prestashop_pass
+      - DB_NAME=prestashop
+      - DB_PREFIX=ps_
+      - ADMIN_MAIL=admin@nutrisport.com
+      - ADMIN_PASS=Admin12345!
+      - PS_LANGUAGE=fr
+      - PS_COUNTRY=FR
+      - PS_ALL_LANGUAGES=0
+      - PS_INSTALL_AUTO=1
+      - PS_DEV_MODE=1
+      - PS_FOLDER_ADMIN=admin-dev
+    volumes:
+      - ./html:/var/www/html
+      - ./modules:/var/www/html/modules
+      - ./themes:/var/www/html/themes
+    depends_on:
+      - prestashop_db
+    networks:
+      - presta_network
+    restart: unless-stopped
+    # Use standard platform for Apple Silicon compatibility
+    platform: linux/amd64
+
+  prestashop_db:
+    image: mariadb:10.11
+    container_name: prestashop_mysql
+    command: --default-authentication-plugin=mysql_native_password
+    ports:
+      - "3308:3306"
+    env_file: .env
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_pass
+      - MYSQL_DATABASE=prestashop
+      - MYSQL_USER=prestashop
+      - MYSQL_PASSWORD=prestashop_pass
+    volumes:
+      - ./db_data:/var/lib/mysql
+    networks:
+      - presta_network
+    restart: unless-stopped
+    # Use arm64 platform for Apple Silicon
+    platform: linux/arm64
+
+networks:
+  presta_network:
+    driver: bridge

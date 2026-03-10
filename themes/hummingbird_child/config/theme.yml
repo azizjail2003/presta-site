@@ -1,0 +1,31 @@
+parent: hummingbird
+name: hummingbird_child
+display_name: Hummingbird Child Theme
+version: 1.0.0
+author:
+  name: "NutriSport Candidate"
+  email: "developer@nutrisport.com"
+  url: "http://localhost:8090"
+meta:
+  compatibility:
+    from: 8.0.0
+    to: ~
+  available_layouts:
+    layout-full-width:
+      name: Full Width
+      description: No side columns
+    layout-both-columns:
+      name: Two Columns
+      description: Two columns with content in the middle
+    layout-left-column:
+      name: Left Column
+      description: Main content with a left column
+    layout-right-column:
+      name: Right Column
+      description: Main content with a right column
+assets:
+  css:
+    all:
+      - id: child-custom-style
+        path: assets/css/custom.css
+        priority: 50
