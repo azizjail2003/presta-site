@@ -1,0 +1,46 @@
+/* Custom CSS for NutriSport Hummingbird Child Theme */
+/* Author: abdelaziz jail <jailabdelaziz@icloud.com> */
+
+/* ============================================================
+   1. PRICE STYLING — Hummingbird uses BEM naming
+   product-miniature__price = price on listing/homepage cards
+   product__current-price   = price on the product detail page
+   ============================================================ */
+
+/* Homepage product card price */
+.product-miniature__price,
+.product-miniature__prices,
+.product-miniature__discount-price {
+    color: #e74c3c !important;
+    font-weight: 800;
+}
+
+/* Product detail page price */
+.product__current-price .price,
+.product__prices .price,
+.product__price-regular,
+span.price {
+    color: #e74c3c !important;
+    font-weight: 800;
+}
+
+/* ============================================================
+   2. DELIVERY INFO BLOCK STYLING
+   ============================================================ */
+.nutrisport-delivery-info {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: #ebf5fb;
+    border-left: 4px solid #3498db;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    color: #1a5276;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nutrisport-delivery-info i {
+    color: #3498db;
+    font-size: 1.2rem;
+}

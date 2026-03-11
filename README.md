@@ -1,6 +1,7 @@
 # NutriSport - PrestaShop Installation (Partie 2)
 
 Ce repository contient l'environnement Dockerisé de PrestaShop 8.1 avec la customisation du thème Hummingbird demandée dans le cas pratique (Partie 2).
+Auteur : **abdelaziz jail** <jailabdelaziz@icloud.com>
 
 ## 🚀 Prérequis
 
@@ -40,4 +41,4 @@ Ce repository contient l'environnement Dockerisé de PrestaShop 8.1 avec la cust
 - **Arrêter le serveur** : `docker compose down`
 - **Voir les logs live** : `docker compose logs -f`
 - **Accéder au bash du conteneur** : `docker compose exec prestashop /bin/bash`
-- **Purger le cache PrestaShop manuellement** : `docker compose exec prestashop php bin/console cache:clear`
+- **Vider le cache PrestaShop** : `docker compose exec prestashop php bin/console cache:clear`

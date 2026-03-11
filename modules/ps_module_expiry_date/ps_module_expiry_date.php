@@ -18,7 +18,7 @@
  * versions in the future. If you wish to customize PrestaShop for your
  * needs please refer to http://www.prestashop.com for more information.
  *
- *  @author    NutriSport Candidate <developer@nutrisport.com>
+ *  @author    abdelaziz jail <jailabdelaziz@icloud.com>
  *  @copyright 2007-2026 PrestaShop SA
  *  @license   http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
  *  International Registered Trademark & Property of PrestaShop SA
@@ -28,7 +28,7 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-use PrestaShopBundle\Form\Admin\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\FormBuilderInterface;
 
 class Ps_Module_Expiry_Date extends Module
@@ -40,7 +40,7 @@ class Ps_Module_Expiry_Date extends Module
         $this->name = 'ps_module_expiry_date';
         $this->tab = 'front_office_features';
         $this->version = '1.0.0';
-        $this->author = 'NutriSport Candidate';
+        $this->author = 'abdelaziz jail';
         $this->need_instance = 0;
         $this->bootstrap = true;
 
@@ -110,24 +110,33 @@ class Ps_Module_Expiry_Date extends Module
             'html5' => true,
         ]);
         
-        // Populate the data if editing an existing product
-        $productId = $params['id'];
+        $productId = isset($params['id']) ? (int)$params['id'] : null;
+
+        $expiryDate = null;
         if ($productId) {
             $sql = new DbQuery();
             $sql->select('expiry_date');
             $sql->from('product');
             $sql->where('id_product = ' . (int)$productId);
             $expiryDate = Db::getInstance()->getValue($sql);
-            
-            if ($expiryDate) {
-                // PrestaShop's form expects a \DateTime object
-                try {
-                    $formBuilder->get('expiry_date')->setData(new \DateTime($expiryDate));
-                } catch (\Exception $e) {
-                    // Ignore date parsing errors
-                }
+        }
+
+        $dateOptions = [
+            'label' => $this->l('Expiry Date'),
+            'required' => false,
+            'widget' => 'single_text',
+            'html5' => true,
+        ];
+
+        if ($expiryDate) {
+            try {
+                $dateOptions['data'] = new \DateTime($expiryDate);
+            } catch (\Exception $e) {
+                // Ignore date parsing errors
             }
         }
+        
+        $formBuilder->add('expiry_date', DateType::class, $dateOptions);
     }
 
     /**
@@ -201,5 +210,35 @@ class Ps_Module_Expiry_Date extends Module
         }
         
         return '';
+    }
+
+    /**
+     * Add column to the product grid in BO
+     */
+    public function hookActionProductGridDefinitionModifier(array $params)
+    {
+        /** @var \PrestaShop\PrestaShop\Core\Grid\Definition\GridDefinitionInterface $definition */
+        $definition = $params['definition'];
+
+        $definition->getColumns()->addAfter(
+            'reference',
+            (new \PrestaShop\PrestaShop\Core\Grid\Column\Type\DataColumn('expiry_date'))
+                ->setName($this->l('Expiry Date'))
+                ->setOptions([
+                    'field' => 'expiry_date',
+                ])
+        );
+    }
+
+    /**
+     * Modify the query to fetch the expiry_date field in BO
+     */
+    public function hookActionProductGridQueryBuilderModifier(array $params)
+    {
+        /** @var \Doctrine\DBAL\Query\QueryBuilder $searchQueryBuilder */
+        $searchQueryBuilder = $params['search_query_builder'];
+
+        // The product table is usually aliased as 'p' in the product grid query
+        $searchQueryBuilder->addSelect('p.`expiry_date`');
     }
 }

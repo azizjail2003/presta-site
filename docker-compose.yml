@@ -22,12 +22,11 @@ services:
       - PS_COUNTRY=FR
       - PS_ALL_LANGUAGES=0
       - PS_INSTALL_AUTO=1
-      - PS_DEV_MODE=1
+      - PS_DEV_MODE=0
       - PS_FOLDER_ADMIN=admin-dev
     volumes:
       - ./html:/var/www/html
-      - ./modules:/var/www/html/modules
-      - ./themes:/var/www/html/themes
+      - ./php-conf/disable-opcache.ini:/usr/local/etc/php/conf.d/disable-opcache.ini
     depends_on:
       - prestashop_db
     networks:
